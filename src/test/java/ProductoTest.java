@@ -52,4 +52,15 @@ public class ProductoTest {
         });
     }
 
+    //en producto identifique que no tenemos un control de consistencia de stock al momento de hacer una insercion no se suma el precio por stock
+    @Test
+    void TotalValorStock(){
+        Producto producto = new Producto("Cuaderno", 5000, 5);
+        Carrito carrito = new Carrito();
+
+        carrito.agregar(producto);
+
+        assertEquals(5000, carrito.calcularTotal());
+    }
+
 }

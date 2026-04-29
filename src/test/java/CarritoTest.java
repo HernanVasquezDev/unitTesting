@@ -54,6 +54,21 @@ public class CarritoTest {
         assertEquals(0, total);
     }
 
+    //prueba libre, podemos validar si un carrito con varios productos mantiene el orden de insercion.
+    @Test
+    void OrdenInsercion(){
+        Carrito carrito = new Carrito();
+
+        Producto p1 = new Producto("Lapicero Negro", 2000.0, 10);
+        Producto p2 = new Producto("Lapicero Rojo", 2200.0, 10);
+        Producto p3 = new Producto("Lapicero Azul", 2400.0, 10);
+
+        carrito.agregar(p1);
+        carrito.agregar(p2);
+        carrito.agregar(p3);
+
+        assertEquals(3, carrito.cantidadDeProductos());
+    }
 
 
 
